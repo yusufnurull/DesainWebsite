@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan 1 - Kalkulator</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        
+        .container {
+            max-width: 350px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            padding: 10px 12px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .bersih {
+            width: 100%;
+            background-color: #dc3545; /* merah */
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+            font-weight: bold;
+        }
+        .bersih:hover { opacity: 0.9; }
+
+        #hasil {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 0;
+            background-color: #f9f9f9;
+            padding: 12px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        #output {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Kalkulator Sederhana</h2>
+
+        <label for="num1">Angka 1:</label>
+        <input type="number" id="num1" value="0">
+
+        <label for="num2">Angka 2:</label>
+        <input type="number" id="num2" value="0">
+
+        <div class="button-grid">
+            <button onclick="hitung('jumlah')">Jumlah</button>
+            <button onclick="hitung('kurang')">Kurang</button>
+            <button onclick="hitung('kali')">Kali</button>
+            <button onclick="hitung('bagi')">Bagi</button>
+        </div>
+
+        <div class="bersih" id="bersih">Bersihkan atau Ulangi</div>
+
+        <div id="hasil">
+            Hasil: <span id="output">0</span>
+        </div>
+    </div>
+
+    <script>
+        function hitung(operasi) {
+            var num1 = document.getElementById('num1').value;
+            var num2 = document.getElementById('num2').value;
+            var n1 = parseFloat(num1);
+            var n2 = parseFloat(num2);
+            var hasilHitung;
+
+            if (operasi === 'jumlah') {
+                hasilHitung = n1 + n2;
+            } else if (operasi === 'kurang') {
+                hasilHitung = n1 - n2;
+            } else if (operasi === 'kali') {
+                hasilHitung = n1 * n2;
+            } else if (operasi === 'bagi') {
+                if (n2 === 0) {
+                    hasilHitung = "Tidak bisa dibagi dengan 0";
+                } else {
+                    hasilHitung = n1 / n2;
+                }
+            }
+
+            document.getElementById('output').innerHTML = hasilHitung;
+        }
+
+        document.getElementById('bersih').addEventListener('click', function(){
+            document.getElementById('num1').value = 0;
+            document.getElementById('num2').value = 0;
+            document.getElementById('output').innerHTML = 0;
+        });
+    </script>
+
+</body>
+</html>

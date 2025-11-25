@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Jquery Tabs </title>
+      <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/ui-darkness/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js"></script>
+    <head>
+        <body>
+            <div id="tabs">
+                <ul>
+                    <li><a href="#tabs-1"> Tab 1 </a></li>
+                    <li><a href="#tabs-2"> Tab 2 </a></li>
+                    <li><a href="#tabs-3"> Tab 3 </a></li>
+                </ul>
+                <div id="tabs-1">
+                    <p> Konten untuk Tab 1. </p>
+                </div>
+                <div id="tabs-2">
+                    <p> Konten untuk Tab 2. </p>
+                </div>
+                <div id="tabs-3">
+                    <p> Konten untuk Tab 3. </p>
+                </div>
+            </div>
+            <script type="text/javascript">
+                $(document).ready(function(){
+                    $(function(){
+                        $("#tabs").tabs();    
+                    });
+                });
+            </script>
+        </body>
+    </head>
+</html>

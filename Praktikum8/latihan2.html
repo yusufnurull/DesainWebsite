@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Storage</title>
+    <style type="text/css">
+        @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;1,100;1,200;1,300;1,400;1,500&family=Tilt+Prism&display=swap');
+
+        :root{
+            --bg: #ffffff;
+            --text: #222222;
+            --border: #222222;
+            --slider-bg: #ccc;
+        }
+
+        body{
+            font-family: 'Josefin Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            transition: background-color .25s, color .25s;
+        }
+
+        /* Tema gelap */
+        body.dark-mode{
+            --bg: #121212;
+            --text: #e6e6e6;
+            --border: #e6e6e6;
+            --slider-bg: #4a5568;
+        }
+
+        .label{
+            display: block;
+            text-align: center;
+        }
+
+        .tulisan{
+            text-align: center;
+            margin: auto;
+            border: 2px solid var(--border);
+            width: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: transparent;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--slider-bg);
+            -webkit-transition: .4s;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            -webkit-transition: .4s;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:focus + .slider {
+            box-shadow: 0 0 1px #2196F3;
+        }
+
+        input:checked + .slider:before {
+            -webkit-transform: translateX(26px);
+            -ms-transform: translateX(26px);
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+    <div class="tulisan">
+        <h1>Universitas Sebelas Maret</h1>
+        <h2>Pendidikan Teknik Informatika dan Komputer</h2>
+    </div>
+
+    <div class="label">
+        <h3>Dark Mode</h3>
+        <label class="switch">
+            <input type="checkbox" onchange="ubahTema(event)">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <script>
+        // key localStorage: 'tema' -> values: 'dark' | 'light' (default)
+        const checkbox = document.querySelector('input[type="checkbox"]');
+
+        function setTema(tema){
+            if(tema === 'dark'){
+                document.body.classList.add('dark-mode');
+                checkbox.checked = true;
+            } else {
+                document.body.classList.remove('dark-mode');
+                checkbox.checked = false;
+            }
+            localStorage.setItem('tema', tema);
+        }
+
+        function ubahTema(e){
+            const checked = e.target.checked;
+            setTema(checked ? 'dark' : 'light');
+        }
+
+        // saat halaman dimuat, terapkan tema dari localStorage
+        document.addEventListener('DOMContentLoaded', () => {
+            const tersimpan = localStorage.getItem('tema');
+            if(tersimpan === 'dark'){
+                setTema('dark');
+            } else {
+                // jika belum ada, tetap di light (atau bisa mendeteksi prefers-color-scheme)
+                setTema('light');
+            }
+        });
+    </script>
+</body>
+</html>
